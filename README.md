@@ -1,0 +1,15 @@
+# Lexicon
+
+The semantic layer: one definition of every entity, attribute, relationship, metric and dimension, used by reports, an AI
+assistant and a public API alike. No AI dependency.
+
+- **Model:** modules contribute with `services.AddLexiconModel("sales", m => m.Entity(...).Attribute(...).Metric(...))`; the
+  model is validated once when first resolved. Tenants add attributes at runtime (custom fields) through `ITenantModelSource`.
+- **Structured query:** `SemanticQuery` names metrics, dimensions (with time grains, fiscal ones included), filters, a period,
+  ordering and a limit. It never carries SQL.
+- **Compiler:** `ISemanticCompiler.CompileAsync(query, context)` checks every name, type, operator and allowed value, the
+  user's permissions (personal data separately), and returns parameterised PostgreSQL for the read replica, with the tenant
+  and company on every table, joins that never multiply rows, metric filters as `FILTER` clauses and money in the base
+  currency. Anything wrong is refused with every problem listed (`SemanticQueryException`).
+- **Catalog:** `ISemanticCatalog.DescribeAsync(context, culture)` lists what the user may query, in their language, with
+  synonyms, allowed values, alternatives and example questions.
