@@ -2,7 +2,7 @@
   <PropertyGroup>
     <RepositoryUrl>https://github.com/Abderrelmsd/Lexicon</RepositoryUrl>
     <PackageProjectUrl>https://github.com/Abderrelmsd/Lexicon</PackageProjectUrl>
-    <PackageId>Lexicon</PackageId>
+    <PackageId>abderrelmsd.Lexicon</PackageId>
     <Description>Semantic layer: one model of entities, attributes, relationships, metrics, dimensions and example questions; a structured query format; and a compiler to parameterised PostgreSQL with validation, permissions, tenant isolation, company scope and base currency. No AI dependency.</Description>
     <PackageTags>dotnet;csharp;semantic-layer;text-to-sql;analytics;postgresql;multi-tenant</PackageTags>
     <RootNamespace>Lexicon</RootNamespace>
