@@ -6,7 +6,7 @@ assistant and a public API alike. No AI dependency.
 ## Install
 
 ```bash
-dotnet add package abderrelmsd.Lexicon
+dotnet add package Abderrelmsd.Lexicon
 ```
 
 Requires .NET 10.
