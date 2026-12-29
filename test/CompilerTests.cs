@@ -50,6 +50,16 @@ public sealed class CompilerTests
     }
 
     [Fact]
+    public async Task Floating_point_filter_values_keep_the_number_a_person_means()
+    {
+        foreach (var total in new object[] { 19.99, 19.99f, 19.99m, "19.99" })
+        {
+            var q = await Compile(new SemanticQuery { Fields = ["invoice.number"], Filters = [new Filter("total", FilterOperator.Equals, [total])] });
+            Assert.Equal(19.99m, q.Parameters["p0"]);
+        }
+    }
+
+    [Fact]
     public async Task Refuses_unknown_names_with_every_problem_listed()
     {
         var errors = await Refusal(new SemanticQuery

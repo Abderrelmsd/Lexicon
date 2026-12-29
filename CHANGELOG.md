@@ -6,6 +6,8 @@ All notable changes to Lexicon are recorded here. The format follows [Keep a Cha
 
 ### Changed
 
+- Requires .NET 11 (was .NET 10), with the newest stable libraries; the package version is 0.2.0.
+- `double` and `float` values keep the number a person means (19.99 stays 19.99): .NET 11 converts them to `decimal` with all their binary digits, so they are now read through their text.
 - Package version raised to 0.1.1 so the `Abderrelmsd.` package can be published to nuget.org; the code is unchanged.
 - NuGet package ID is now `Abderrelmsd.Lexicon` (the `Abderrelmsd.` prefix avoids clashes on nuget.org). Namespaces and assembly names are unchanged. Packages come from nuget.org, so the GitHub Packages feed and its sign-in are gone from `nuget.config` and CI.
 
