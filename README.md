@@ -9,7 +9,7 @@ assistant and a public API alike. No AI dependency.
 dotnet add package Abderrelmsd.Lexicon
 ```
 
-Requires .NET 10.
+Requires .NET 11.
 
 ## Quick start
 

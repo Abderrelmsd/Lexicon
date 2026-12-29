@@ -376,7 +376,7 @@ internal sealed class Compilation
             return attribute.Type switch
             {
                 ValueType.Text => value as string ?? System.Convert.ToString(value, CultureInfo.InvariantCulture),
-                ValueType.Number or ValueType.Money => value is string s ? decimal.Parse(s, NumberStyles.Number, CultureInfo.InvariantCulture) : System.Convert.ToDecimal(value, CultureInfo.InvariantCulture),
+                ValueType.Number or ValueType.Money => value is string s ? decimal.Parse(s, NumberStyles.Number, CultureInfo.InvariantCulture) : Decimals.From(value),
                 ValueType.Date => value switch { DateOnly d => d, DateTime dt => DateOnly.FromDateTime(dt), string s => DateOnly.ParseExact(s, "yyyy-MM-dd", CultureInfo.InvariantCulture), _ => throw new FormatException() },
                 ValueType.Instant => value switch { DateTimeOffset o => o.ToUniversalTime(), DateTime dt when dt.Kind == DateTimeKind.Utc => new DateTimeOffset(dt), string s => DateTimeOffset.Parse(s, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal).ToUniversalTime(), _ => throw new FormatException() },
                 ValueType.Boolean => value is string s ? bool.Parse(s) : (bool)value,
